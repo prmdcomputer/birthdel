@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Card, CardContent } from "@/components/ui/card";
 import { format } from "date-fns";
 import { Loader2, Info } from "lucide-react";
 import Image from "next/image";
@@ -34,8 +33,8 @@ export default function BirthCertificateDisplay() {
 
   if (loading) {
     return (
-      <div className="flex flex-col items-center justify-center min-h-[400px] space-y-4">
-        <Loader2 className="w-8 h-8 animate-spin text-secondary" />
+      <div className="flex flex-col items-center justify-center min-h-screen space-y-4 bg-slate-50">
+        <Loader2 className="w-8 h-8 animate-spin text-[#2d4a8d]" />
         <p className="text-muted-foreground">Retrieving record...</p>
       </div>
     );
@@ -43,142 +42,138 @@ export default function BirthCertificateDisplay() {
 
   if (!data) {
     return (
-      <Card className="border-dashed border-2">
-        <CardContent className="flex flex-col items-center justify-center py-12 text-center">
+      <div className="flex items-center justify-center min-h-screen p-4 bg-slate-50">
+        <div className="flex flex-col items-center justify-center p-12 text-center bg-white border-2 border-dashed rounded-lg shadow-sm">
           <Info className="w-12 h-12 text-muted-foreground mb-4" />
           <h2 className="text-xl font-semibold mb-2">No Record Found</h2>
           <p className="text-muted-foreground">Please return to the form and submit your details.</p>
-        </CardContent>
-      </Card>
+        </div>
+      </div>
     );
   }
 
   const DataRow = ({ labelHindi, labelEnglish, value }: { labelHindi: string; labelEnglish: string; value: string }) => (
-    <div className="grid grid-cols-[1.5fr,1fr] py-1 text-sm items-start border-b border-slate-100 last:border-0">
-      <div className="flex flex-col">
-        <span className="font-medium text-[#2d4a8d]">{labelHindi} / {labelEnglish}</span>
+    <div className="grid grid-cols-[1.5fr,1fr] py-0.5 items-start text-[13px]">
+      <div className="flex items-center gap-1 font-bold text-slate-800">
+        <span>{labelHindi}</span>
+        <span>/</span>
+        <span>{labelEnglish}</span>
       </div>
-      <div className="text-right sm:text-left">
-        <span className="font-bold text-slate-800 uppercase">{value}</span>
+      <div className="text-left">
+        <span className="font-medium text-slate-700 uppercase">{value}</span>
       </div>
     </div>
   );
 
   return (
-    <div className="max-w-[800px] mx-auto">
-      <Card className="relative overflow-hidden border-[8px] border-[#2d4a8d] shadow-2xl bg-white p-0 rounded-none font-serif">
-        {/* Watermark Background */}
-        <div className="absolute inset-0 flex items-center justify-center opacity-[0.05] pointer-events-none">
-           <Image 
-            src="/delhilogo.png" 
-            alt="Watermark" 
-            width={450} 
-            height={450} 
-            className="grayscale"
-           />
-        </div>
-
-        {/* Header Section */}
-        <div className="p-4 sm:p-8 space-y-4 relative z-10">
-          <div className="flex flex-col items-center mb-4">
+    <div className="min-h-screen bg-slate-50 py-10 px-4">
+      <div className="max-w-[850px] mx-auto bg-white p-6 shadow-[0_0_50px_rgba(0,0,0,0.1)] relative">
+        {/* Main Blue Border */}
+        <div className="border-[6px] border-[#2d4a8d] p-6 relative overflow-hidden min-h-[1100px] flex flex-col">
+          
+          {/* Watermark Background */}
+          <div className="absolute inset-0 flex items-center justify-center opacity-[0.06] pointer-events-none z-0">
              <Image 
-                src="/logoindia.png" 
-                alt="Emblem of India" 
-                width={60} 
-                height={60} 
-                className="mb-1"
+              src="/delhilogo.png" 
+              alt="Watermark" 
+              width={500} 
+              height={500} 
+              className="grayscale"
              />
-             <div className="text-xs font-bold text-[#2d4a8d]">
-                 फॉर्म संख्या / Form No. 5
-             </div>
           </div>
 
-          <div className="flex justify-between items-start">
-            <div className="flex flex-col">
-               <Image 
-                src="/delhilogo.png" 
-                alt="Delhi Logo" 
-                width={60} 
-                height={60} 
-               />
-            </div>
-            
-            <div className="text-center flex-1 px-4">
-               <div className="text-sm font-bold text-slate-700">राष्ट्रीय राजधानी क्षेत्र, दिल्ली सरकार</div>
-               <div className="text-base font-bold text-slate-800 uppercase">Govt. of National Capital Territory of Delhi</div>
-               <div className="text-sm font-bold text-slate-700">दिल्ली नगर निगम</div>
-               <div className="text-lg font-bold text-[#2d4a8d] uppercase">Municipal Corporation of Delhi</div>
-               <div className="text-md font-bold text-green-700 mt-1 border-t-2 border-green-700 pt-1">जन्म प्रमाण पत्र / Birth Certificate</div>
-            </div>
+          {/* Header Section */}
+          <div className="relative z-10 space-y-2">
+            <div className="flex justify-between items-start">
+              {/* Left Logo */}
+              <div className="w-[80px]">
+                <Image src="/delhilogo.png" alt="Logo" width={80} height={80} priority />
+              </div>
+              
+              {/* Center Header */}
+              <div className="flex-1 text-center space-y-0.5">
+                <div className="flex flex-col items-center mb-1">
+                  <Image src="/logoindia.png" alt="Emblem of India" width={55} height={55} priority />
+                  <div className="text-[11px] font-bold text-slate-700 mt-1">फॉर्म संख्या / Form No. 5</div>
+                </div>
+                <div className="text-[13px] font-bold text-slate-700">राष्ट्रीय राजधानी क्षेत्र, दिल्ली सरकार</div>
+                <div className="text-[14px] font-bold text-slate-800">Govt. of National Capital Territory of Delhi</div>
+                <div className="text-[14px] font-bold text-slate-700">दिल्ली नगर निगम</div>
+                <div className="text-[18px] font-bold text-[#2d4a8d]">MUNICIPAL CORPORATION OF DELHI</div>
+                <div className="inline-block border-t-2 border-green-700 mt-1 pt-0.5">
+                  <div className="text-[15px] font-bold text-green-700">जन्म प्रमाण पत्र / Birth Certificate</div>
+                </div>
+              </div>
 
-            <div className="flex flex-col items-end gap-2">
-              <Image 
-                src="/logo.png" 
-                alt="Logo" 
-                width={50} 
-                height={50} 
-               />
-              <div className="text-[10px] font-bold text-slate-900 border border-slate-300 p-1 bg-slate-50">
-                Reg No: {data.registrationNo}
+              {/* Right Logo */}
+              <div className="w-[120px] flex flex-col items-end gap-6">
+                <Image src="/logo.png" alt="Logo Right" width={100} height={100} priority />
+                <div className="text-[11px] font-bold text-slate-900 pr-2">
+                  {data.registrationNo}
+                </div>
               </div>
             </div>
+
+            {/* Legal Text */}
+            <div className="pt-4 space-y-3">
+              <div className="text-[12px] font-bold text-slate-800 leading-tight">
+                (Issued under section 17 of the Registration of Birth and Death Act, 1969 and 8/13 of Delhi Registration of Birth Rule,1999)
+              </div>
+              <div className="text-[12px] font-bold text-slate-800 leading-tight">
+                This is to certify that the following information has been taken from the original record of BIRTH which is the register for Municipal Corporation of Delhi of N.C.T. Delhi
+              </div>
+            </div>
+
+            {/* Main Content Grid */}
+            <div className="py-6 space-y-1.5">
+              <DataRow labelHindi="नाम" labelEnglish="Name" value={data.fullName} />
+              <DataRow labelHindi="लिंग" labelEnglish="Gender" value={data.gender} />
+              <DataRow labelHindi="जन्म की तिथि" labelEnglish="Date Of Birth" value={format(new Date(data.dob), "dd-MM-yyyy")} />
+              <DataRow labelHindi="जन्म का स्थान" labelEnglish="Place Of Birth" value={data.placeOfBirth} />
+              
+              <div className="h-4" />
+
+              <DataRow labelHindi="पंजीकरण की तिथि" labelEnglish="Date Of Registration" value={format(new Date(data.dateOfRegistration), "dd-MM-yyyy")} />
+              <DataRow labelHindi="पंजीकरण संख्या" labelEnglish="Registration No" value={data.registrationNo} />
+              <DataRow labelHindi="माता का नाम" labelEnglish="Name of Mother" value={data.motherName} />
+              <DataRow labelHindi="पिता का नाम" labelEnglish="Name of Father" value={data.fatherName} />
+              <DataRow 
+                labelHindi="वर्तमान / जन्म के समय पता" 
+                labelEnglish="Present / Address at the time of Birth" 
+                value={data.presentAddress} 
+              />
+              <DataRow labelHindi="स्थाई पता" labelEnglish="Permanent Address" value={data.permanentAddress} />
+              <DataRow labelHindi="जारी करने की तिथि" labelEnglish="Date of Issue" value={format(new Date(data.dateOfIssue), "dd-MM-yy HH:mm:ss")} />
+            </div>
           </div>
 
-          <div className="text-[10px] leading-tight text-slate-800 font-bold border-y border-slate-200 py-2 text-center italic">
-            (Issued under section 17 of the Registration of Birth and Death Act, 1969 and 8/13 of Delhi Registration of Birth Rule,1999)
-          </div>
-
-          <div className="text-[11px] leading-normal text-slate-800 font-bold text-center">
-            This is to certify that the following information has been taken from the original record of BIRTH which is the register for Municipal Corporation of Delhi of N.C.T. Delhi
-          </div>
-
-          {/* Main Content */}
-          <div className="py-4 space-y-1">
-            <DataRow labelHindi="नाम" labelEnglish="Name" value={data.fullName} />
-            <DataRow labelHindi="लिंग" labelEnglish="Gender" value={data.gender} />
-            <DataRow labelHindi="जन्म की तिथि" labelEnglish="Date Of Birth" value={format(new Date(data.dob), "dd-MM-yyyy")} />
-            <DataRow labelHindi="जन्म का स्थान" labelEnglish="Place Of Birth" value={data.placeOfBirth} />
-            
-            <div className="my-4 border-t border-slate-200" />
-
-            <DataRow labelHindi="पंजीकरण की तिथि" labelEnglish="Date Of Registration" value={format(new Date(data.dateOfRegistration), "dd-MM-yyyy")} />
-            <DataRow labelHindi="पंजीकरण संख्या" labelEnglish="Registration No" value={data.registrationNo} />
-            <DataRow labelHindi="माता का नाम" labelEnglish="Name of Mother" value={data.motherName} />
-            <DataRow labelHindi="पिता का नाम" labelEnglish="Name of Father" value={data.fatherName} />
-            <DataRow 
-              labelHindi="वर्तमान / जन्म के समय पता" 
-              labelEnglish="Present / Address at the time of Birth" 
-              value={data.presentAddress} 
-            />
-            <DataRow labelHindi="स्थाई पता" labelEnglish="Permanent Address" value={data.permanentAddress} />
-            <DataRow labelHindi="जारी करने की तिथि" labelEnglish="Date of Issue" value={format(new Date(data.dateOfIssue), "dd-MM-yy HH:mm:ss")} />
-          </div>
+          {/* Spacer to push footer down */}
+          <div className="flex-grow" />
 
           {/* Footer Section */}
-          <div className="pt-8 flex flex-col items-center gap-4">
-             <div className="p-2 border-2 border-slate-800 bg-white">
+          <div className="relative z-10 pt-10 flex flex-col items-center gap-4">
+             <div className="p-1.5 border border-slate-300 bg-white">
                 <Image 
-                  src={`https://picsum.photos/seed/${data.registrationNo}/150/150`} 
+                  src={`https://picsum.photos/seed/${data.registrationNo}/200/200`} 
                   alt="QR Code" 
-                  width={100} 
-                  height={100} 
+                  width={140} 
+                  height={140} 
                   className="grayscale"
                   data-ai-hint="qr code"
                 />
-                <div className="text-[8px] text-center mt-1 font-mono">{data.registrationNo}</div>
              </div>
              
-             <div className="text-center space-y-1">
-                <div className="text-[10px] font-bold uppercase">प्रत्येक जन्म एवं मृत्यु का पंजीकरण सुनिश्चित करें</div>
-                <div className="text-[10px] font-bold text-[#2d4a8d] uppercase">Ensure Registration of Every Birth & Death</div>
+             <div className="text-center">
+                <div className="text-[11px] font-bold text-slate-800">प्रत्येक जन्म एवं मृत्यु का पंजीकरण सुनिश्चित करें</div>
+                <div className="text-[11px] font-bold text-slate-800">ENSURE REGISTRATION OF EVERY BIRTH & DEATH</div>
              </div>
 
-             <div className="text-[9px] text-center font-bold text-slate-800 mt-4 leading-snug border-t border-slate-100 pt-4 w-full">
+             <div className="text-[11px] text-center font-bold text-slate-700 leading-snug px-4">
                Note: This certificate is system generated and does not require any seal/signature in original. The authenticity of this certificate can be verified at mcdonline.nic.in
              </div>
           </div>
         </div>
-      </Card>
+      </div>
     </div>
   );
 }

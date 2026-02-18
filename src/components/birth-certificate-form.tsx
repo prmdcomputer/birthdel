@@ -243,7 +243,7 @@ export default function BirthCertificateForm() {
         </div>
 
         <Button type="submit" size="lg" className="w-full bg-secondary hover:bg-secondary/90 text-white font-semibold py-6 transition-all transform hover:scale-[1.01]">
-          Submit Registration <Send className="ml-2 w-4 h-4" />
+          Submit <Send className="ml-2 w-4 h-4" />
         </Button>
       </form>
     </Form>
