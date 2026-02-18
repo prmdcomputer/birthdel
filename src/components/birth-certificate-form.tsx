@@ -9,7 +9,6 @@ import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Send } from "lucide-react";
-import { Textarea } from "@/components/ui/textarea";
 import { useEffect } from "react";
 
 const formSchema = z.object({
@@ -46,15 +45,12 @@ export default function BirthCertificateForm() {
   });
 
   useEffect(() => {
-    // Generate a random registration number matching the pattern: MCDOLIR-01XX-08XXXXX
     const random2 = Math.floor(10 + Math.random() * 90);
     const random5 = Math.floor(10000 + Math.random() * 90000);
     const regNo = `MCDOLIR-01${random2}-08${random5}`;
     
-    // Set the generated value
     form.setValue("registrationNo", regNo);
     
-    // Also pre-fill the date of issue with the current local time for convenience
     const now = new Date();
     const offset = now.getTimezoneOffset() * 60000;
     const localISOTime = new Date(now.getTime() - offset).toISOString().slice(0, 19);
@@ -209,7 +205,7 @@ export default function BirthCertificateForm() {
             <FormItem>
               <FormLabel>Present Address (At the time of birth)</FormLabel>
               <FormControl>
-                <Textarea placeholder="Enter full present address" className="min-h-[100px]" {...field} />
+                <Input placeholder="Enter full present address" {...field} />
               </FormControl>
               <FormMessage />
             </FormItem>
@@ -223,7 +219,7 @@ export default function BirthCertificateForm() {
             <FormItem>
               <FormLabel>Permanent Address</FormLabel>
               <FormControl>
-                <Textarea placeholder="Enter full permanent address" className="min-h-[100px]" {...field} />
+                <Input placeholder="Enter full permanent address" {...field} />
               </FormControl>
               <FormMessage />
             </FormItem>
