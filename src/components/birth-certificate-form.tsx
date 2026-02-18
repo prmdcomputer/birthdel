@@ -22,7 +22,7 @@ const formSchema = z.object({
   fatherName: z.string().min(2, "Father's name is required"),
   presentAddress: z.string().min(5, "Present address is required"),
   permanentAddress: z.string().min(5, "Permanent address is required"),
-  dateOfIssue: z.string().min(1, "Date of issue is required"),
+  dateOfIssue: z.string().min(1, "Date and time of issue is required"),
 });
 
 export default function BirthCertificateForm() {
@@ -209,9 +209,9 @@ export default function BirthCertificateForm() {
             name="dateOfIssue"
             render={({ field }) => (
               <FormItem>
-                <FormLabel>Date of Issue</FormLabel>
+                <FormLabel>Date & Time of Issue</FormLabel>
                 <FormControl>
-                  <Input type="date" {...field} />
+                  <Input type="datetime-local" step="1" {...field} />
                 </FormControl>
                 <FormMessage />
               </FormItem>

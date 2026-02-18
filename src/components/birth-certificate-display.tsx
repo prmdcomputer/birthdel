@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
 import { format } from "date-fns";
-import { Loader2, User, Calendar, MapPin, Hash, Home, Info } from "lucide-react";
+import { Loader2, User, Calendar, MapPin, Hash, Home, Info, Clock } from "lucide-react";
 
 interface BirthData {
   fullName: string;
@@ -118,9 +118,11 @@ export default function BirthCertificateDisplay() {
 
           <div className="mt-12 flex flex-col items-center justify-center space-y-4">
             <div className="text-center">
-              <p className="text-sm font-bold text-secondary">DATE OF ISSUE</p>
+              <p className="text-sm font-bold text-secondary flex items-center justify-center gap-2">
+                <Clock className="w-4 h-4" /> DATE & TIME OF ISSUE
+              </p>
               <p className="text-xl font-bold text-secondary italic">
-                {format(new Date(data.dateOfIssue), "PPP")}
+                {format(new Date(data.dateOfIssue), "PPP HH:mm:ss")}
               </p>
             </div>
             
