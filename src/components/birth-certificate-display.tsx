@@ -65,6 +65,18 @@ export default function BirthCertificateDisplay() {
     </div>
   );
 
+  // Construct QR Data string
+  const qrData = `Name Of The Child - ${data.fullName.toUpperCase()}
+Registration Number - ${data.registrationNo}
+Registration Date - ${format(new Date(data.dateOfRegistration), "dd-MM-yyyy")}
+DOB. - ${format(new Date(data.dob), "dd-MM-yyyy")}
+Name of Father - ${data.fatherName.toUpperCase()}
+Name Of Mother - ${data.motherName.toUpperCase()}
+
+Verified URL- https://mcdonline.nic.in/rbdedmc/web/citizen/info?message==`;
+
+  const qrImageUrl = `https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=${encodeURIComponent(qrData)}`;
+
   return (
     <div className="min-h-screen bg-slate-50 py-10 px-4">
       <div className="max-w-[850px] mx-auto bg-white p-6 shadow-[0_0_50px_rgba(0,0,0,0.1)] relative">
@@ -152,14 +164,14 @@ export default function BirthCertificateDisplay() {
 
           {/* Footer Section */}
           <div className="relative z-10 pt-10 flex flex-col items-center gap-4">
-             <div className="p-1.5 border border-slate-300 bg-white">
+             <div className="p-1.5 border border-slate-300 bg-white shadow-sm">
                 <Image 
-                  src={`https://picsum.photos/seed/${data.registrationNo}/200/200`} 
-                  alt="QR Code" 
+                  src={qrImageUrl} 
+                  alt="Verification QR Code" 
                   width={140} 
                   height={140} 
                   className="grayscale"
-                  data-ai-hint="qr code"
+                  unoptimized
                 />
              </div>
              
