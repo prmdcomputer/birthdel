@@ -8,25 +8,21 @@ import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { Calendar } from "@/components/ui/calendar";
-import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
-import { CalendarIcon, Send } from "lucide-react";
-import { format } from "date-fns";
-import { cn } from "@/lib/utils";
+import { Send } from "lucide-react";
 import { Textarea } from "@/components/ui/textarea";
 
 const formSchema = z.object({
   fullName: z.string().min(2, "Name must be at least 2 characters"),
   gender: z.string().min(1, "Please select a gender"),
-  dob: z.date({ required_error: "Date of birth is required" }),
+  dob: z.string().min(1, "Date of birth is required"),
   placeOfBirth: z.string().min(2, "Place of birth is required"),
-  dateOfRegistration: z.date({ required_error: "Date of registration is required" }),
+  dateOfRegistration: z.string().min(1, "Date of registration is required"),
   registrationNo: z.string().min(1, "Registration number is required"),
   motherName: z.string().min(2, "Mother's name is required"),
   fatherName: z.string().min(2, "Father's name is required"),
   presentAddress: z.string().min(5, "Present address is required"),
   permanentAddress: z.string().min(5, "Permanent address is required"),
-  dateOfIssue: z.date({ required_error: "Date of issue is required" }),
+  dateOfIssue: z.string().min(1, "Date of issue is required"),
 });
 
 export default function BirthCertificateForm() {
@@ -36,17 +32,19 @@ export default function BirthCertificateForm() {
     defaultValues: {
       fullName: "",
       gender: "",
+      dob: "",
       placeOfBirth: "",
+      dateOfRegistration: "",
       registrationNo: "",
       motherName: "",
       fatherName: "",
       presentAddress: "",
       permanentAddress: "",
+      dateOfIssue: "",
     },
   });
 
   function onSubmit(values: z.infer<typeof formSchema>) {
-    // Store in localStorage for demonstration since we want it on the next page
     localStorage.setItem("birthCertificateData", JSON.stringify(values));
     router.push("/result");
   }
@@ -96,33 +94,11 @@ export default function BirthCertificateForm() {
             control={form.control}
             name="dob"
             render={({ field }) => (
-              <FormItem className="flex flex-col">
+              <FormItem>
                 <FormLabel>Date of Birth</FormLabel>
-                <Popover>
-                  <PopoverTrigger asChild>
-                    <FormControl>
-                      <Button
-                        variant={"outline"}
-                        className={cn(
-                          "w-full pl-3 text-left font-normal",
-                          !field.value && "text-muted-foreground"
-                        )}
-                      >
-                        {field.value ? format(field.value, "PPP") : <span>Pick a date</span>}
-                        <CalendarIcon className="ml-auto h-4 w-4 opacity-50" />
-                      </Button>
-                    </FormControl>
-                  </PopoverTrigger>
-                  <PopoverContent className="w-auto p-0" align="start">
-                    <Calendar
-                      mode="single"
-                      selected={field.value}
-                      onSelect={field.onChange}
-                      disabled={(date) => date > new Date()}
-                      initialFocus
-                    />
-                  </PopoverContent>
-                </Popover>
+                <FormControl>
+                  <Input type="date" {...field} />
+                </FormControl>
                 <FormMessage />
               </FormItem>
             )}
@@ -146,33 +122,11 @@ export default function BirthCertificateForm() {
             control={form.control}
             name="dateOfRegistration"
             render={({ field }) => (
-              <FormItem className="flex flex-col">
+              <FormItem>
                 <FormLabel>Date of Registration</FormLabel>
-                <Popover>
-                  <PopoverTrigger asChild>
-                    <FormControl>
-                      <Button
-                        variant={"outline"}
-                        className={cn(
-                          "w-full pl-3 text-left font-normal",
-                          !field.value && "text-muted-foreground"
-                        )}
-                      >
-                        {field.value ? format(field.value, "PPP") : <span>Pick a date</span>}
-                        <CalendarIcon className="ml-auto h-4 w-4 opacity-50" />
-                      </Button>
-                    </FormControl>
-                  </PopoverTrigger>
-                  <PopoverContent className="w-auto p-0" align="start">
-                    <Calendar
-                      mode="single"
-                      selected={field.value}
-                      onSelect={field.onChange}
-                      disabled={(date) => date > new Date()}
-                      initialFocus
-                    />
-                  </PopoverContent>
-                </Popover>
+                <FormControl>
+                  <Input type="date" {...field} />
+                </FormControl>
                 <FormMessage />
               </FormItem>
             )}
@@ -254,33 +208,11 @@ export default function BirthCertificateForm() {
             control={form.control}
             name="dateOfIssue"
             render={({ field }) => (
-              <FormItem className="flex flex-col">
+              <FormItem>
                 <FormLabel>Date of Issue</FormLabel>
-                <Popover>
-                  <PopoverTrigger asChild>
-                    <FormControl>
-                      <Button
-                        variant={"outline"}
-                        className={cn(
-                          "w-full pl-3 text-left font-normal",
-                          !field.value && "text-muted-foreground"
-                        )}
-                      >
-                        {field.value ? format(field.value, "PPP") : <span>Pick a date</span>}
-                        <CalendarIcon className="ml-auto h-4 w-4 opacity-50" />
-                      </Button>
-                    </FormControl>
-                  </PopoverTrigger>
-                  <PopoverContent className="w-auto p-0" align="start">
-                    <Calendar
-                      mode="single"
-                      selected={field.value}
-                      onSelect={field.onChange}
-                      disabled={(date) => date > new Date()}
-                      initialFocus
-                    />
-                  </PopoverContent>
-                </Popover>
+                <FormControl>
+                  <Input type="date" {...field} />
+                </FormControl>
                 <FormMessage />
               </FormItem>
             )}
