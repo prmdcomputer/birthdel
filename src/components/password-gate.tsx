@@ -12,8 +12,9 @@ export default function PasswordGate({ children }: { children: React.ReactNode }
   const [error, setError] = useState(false);
   const [loading, setLoading] = useState(true);
 
-  // Uses NEXT_PUBLIC_APP_PASSWORD from env, defaults to admin123 for testing
-  const correctPassword = process.env.NEXT_PUBLIC_APP_PASSWORD || "admin123";
+  // Strictly uses NEXT_PUBLIC_APP_PASSWORD from environment variables.
+  // The hardcoded fallback "admin123" has been removed.
+  const correctPassword = process.env.NEXT_PUBLIC_APP_PASSWORD;
 
   useEffect(() => {
     const authStatus = localStorage.getItem("is_app_authenticated");
@@ -25,7 +26,10 @@ export default function PasswordGate({ children }: { children: React.ReactNode }
 
   const handleLogin = (e: React.FormEvent) => {
     e.preventDefault();
-    if (password === correctPassword) {
+    
+    // Check if the password matches the environment variable.
+    // Only authenticate if correctPassword is defined and matches user input.
+    if (correctPassword && password === correctPassword) {
       setIsAuthenticated(true);
       localStorage.setItem("is_app_authenticated", "true");
       setError(false);
@@ -64,6 +68,11 @@ export default function PasswordGate({ children }: { children: React.ReactNode }
                 {error && (
                   <p className="text-sm text-destructive text-center font-medium animate-in fade-in slide-in-from-top-1">
                     Invalid password. Access denied.
+                  </p>
+                )}
+                {!correctPassword && (
+                  <p className="text-xs text-amber-600 text-center font-medium mt-2">
+                    System Alert: Environment variable is not configured.
                   </p>
                 )}
               </div>
