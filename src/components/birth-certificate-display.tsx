@@ -52,6 +52,7 @@ export default function BirthCertificateDisplay() {
     );
   }
 
+  // Exact QR data format as requested by the user
   const qrData = `Name Of The Child - ${data.fullName.toUpperCase()}
 Registration Number - ${data.registrationNo}
 Registration Date - ${format(new Date(data.dateOfRegistration), "dd-MM-yyyy")}
@@ -76,7 +77,14 @@ Verified URL- https://mcdonline.nic.in/rbdedmc/web/citizen/info?message==`;
         />
 
         {/* Overlay Data Fields - Absolute Positioning based on a standard template layout */}
-        <div className="absolute inset-0 z-10 text-slate-900 font-bold uppercase pointer-events-none" style={{ fontSize: '1.2vw' }}>
+        {/* font-family explicitly set to Times New Roman */}
+        <div 
+          className="absolute inset-0 z-10 text-slate-900 font-bold uppercase pointer-events-none" 
+          style={{ 
+            fontSize: '1.2vw', 
+            fontFamily: "'Times New Roman', Times, serif" 
+          }}
+        >
           
           {/* Registration Number (Top Right Area) */}
           <div className="absolute top-[17%] right-[8%]">
