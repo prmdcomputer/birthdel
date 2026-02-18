@@ -95,11 +95,11 @@ Verified URL- https://mcdonline.nic.in/rbdedmc/web/citizen/info?message==`;
           </div>
 
           {/* Header Section */}
-          <div className="relative z-10 space-y-2">
-            <div className="flex justify-between items-start">
-              {/* Left Logo */}
-              <div className="w-[80px]">
-                <Image src="/delhilogo.png" alt="Logo" width={80} height={80} priority />
+          <div className="relative z-10">
+            <div className="flex justify-between items-center mb-4">
+              {/* Left Logo - delhilogo.png */}
+              <div className="w-[100px] flex justify-start">
+                <Image src="/delhilogo.png" alt="Delhi Logo" width={90} height={90} priority />
               </div>
               
               {/* Center Header */}
@@ -117,17 +117,17 @@ Verified URL- https://mcdonline.nic.in/rbdedmc/web/citizen/info?message==`;
                 </div>
               </div>
 
-              {/* Right Logo */}
-              <div className="w-[120px] flex flex-col items-end gap-6">
-                <Image src="/logo.png" alt="Logo Right" width={100} height={100} priority />
-                <div className="text-[11px] font-bold text-slate-900 pr-2">
-                  {data.registrationNo}
+              {/* Right Logo - logo.png */}
+              <div className="w-[120px] flex flex-col items-end gap-2">
+                <Image src="/logo.png" alt="Logo Right" width={90} height={90} priority />
+                <div className="text-[10px] font-bold text-slate-900 border border-slate-300 px-1 rounded bg-slate-50/50">
+                  Reg No: {data.registrationNo}
                 </div>
               </div>
             </div>
 
             {/* Legal Text */}
-            <div className="pt-4 space-y-3">
+            <div className="pt-2 space-y-3">
               <div className="text-[12px] font-bold text-slate-800 leading-tight">
                 (Issued under section 17 of the Registration of Birth and Death Act, 1969 and 8/13 of Delhi Registration of Birth Rule,1999)
               </div>
