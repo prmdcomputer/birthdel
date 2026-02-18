@@ -92,10 +92,10 @@ Verified URL- https://mcdonline.nic.in/rbdedmc/web/citizen/info?message==`;
           </div>
 
           <div className="relative z-10">
-            {/* Header aligned at bottom baseline for logos */}
-            <div className="flex items-end justify-between mb-4">
-              <div className="w-[110px]">
-                <Image src="/delhilogo.png" alt="Delhi Logo" width={90} height={90} priority />
+            {/* Header with Middle Aligned Logos */}
+            <div className="flex items-center justify-between mb-4">
+              <div className="w-[110px] flex justify-start">
+                <Image src="/delhilogo.png" alt="Delhi Logo" width={100} height={100} priority />
               </div>
               
               <div className="flex-1 text-center space-y-0 pt-2">
@@ -109,13 +109,16 @@ Verified URL- https://mcdonline.nic.in/rbdedmc/web/citizen/info?message==`;
                 <div className="text-[20px] font-bold text-[#2d4a8d]">MUNICIPAL CORPORATION OF DELHI</div>
                 
                 <div className="mt-2">
-                  <div className="text-[15px] font-bold text-green-700">जन्म प्रमाण पत्र / Birth Certificate</div>
+                  <div className="text-[20px] font-bold text-green-700">जन्म प्रमाण पत्र / Birth Certificate</div>
                 </div>
               </div>
 
-              <div className="w-[130px] flex flex-col items-end gap-1">
-                <Image src="/logo.png" alt="Official Logo" width={90} height={90} priority />
-                <div className="text-[11px] font-bold text-slate-900 whitespace-nowrap">
+              {/* Right Side Column for Logo and Reg No at bottom */}
+              <div className="w-[130px] self-stretch flex flex-col items-end">
+                <div className="flex-grow flex items-center">
+                  <Image src="/logo.png" alt="Official Logo" width={100} height={100} priority />
+                </div>
+                <div className="text-[11px] font-bold text-slate-900 whitespace-nowrap mt-auto">
                   {data.registrationNo}
                 </div>
               </div>
