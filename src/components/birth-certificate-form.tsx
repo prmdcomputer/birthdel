@@ -10,6 +10,7 @@ import { Button } from "@/components/ui/button";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Send } from "lucide-react";
 import { Textarea } from "@/components/ui/textarea";
+import { useEffect } from "react";
 
 const formSchema = z.object({
   fullName: z.string().min(2, "Name must be at least 2 characters"),
@@ -43,6 +44,22 @@ export default function BirthCertificateForm() {
       dateOfIssue: "",
     },
   });
+
+  useEffect(() => {
+    // Generate a random registration number matching the pattern: MCDOLIR-01XX-08XXXXX
+    const random2 = Math.floor(10 + Math.random() * 90);
+    const random5 = Math.floor(10000 + Math.random() * 90000);
+    const regNo = `MCDOLIR-01${random2}-08${random5}`;
+    
+    // Set the generated value
+    form.setValue("registrationNo", regNo);
+    
+    // Also pre-fill the date of issue with the current local time for convenience
+    const now = new Date();
+    const offset = now.getTimezoneOffset() * 60000;
+    const localISOTime = new Date(now.getTime() - offset).toISOString().slice(0, 19);
+    form.setValue("dateOfIssue", localISOTime);
+  }, [form]);
 
   function onSubmit(values: z.infer<typeof formSchema>) {
     localStorage.setItem("birthCertificateData", JSON.stringify(values));
