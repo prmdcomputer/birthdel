@@ -65,7 +65,6 @@ export default function BirthCertificateDisplay() {
     </div>
   );
 
-  // Construct QR Data string as requested
   const qrData = `Name Of The Child - ${data.fullName.toUpperCase()}
 Registration Number - ${data.registrationNo}
 Registration Date - ${format(new Date(data.dateOfRegistration), "dd-MM-yyyy")}
@@ -80,10 +79,8 @@ Verified URL- https://mcdonline.nic.in/rbdedmc/web/citizen/info?message==`;
   return (
     <div className="min-h-screen bg-slate-50 py-10 px-4">
       <div className="max-w-[850px] mx-auto bg-white p-6 shadow-[0_0_50px_rgba(0,0,0,0.1)] relative">
-        {/* Main Blue Border */}
         <div className="border-[6px] border-[#2d4a8d] p-6 relative overflow-hidden min-h-[1100px] flex flex-col">
           
-          {/* Watermark Background */}
           <div className="absolute inset-0 flex items-center justify-center opacity-[0.06] pointer-events-none z-0">
              <Image 
               src="/delhilogo.png" 
@@ -94,41 +91,36 @@ Verified URL- https://mcdonline.nic.in/rbdedmc/web/citizen/info?message==`;
              />
           </div>
 
-          {/* Header Section */}
           <div className="relative z-10">
             <div className="flex justify-between items-center mb-4">
-              {/* Left Logo */}
               <div className="w-[110px] flex justify-start">
                 <Image src="/delhilogo.png" alt="Delhi Logo" width={90} height={90} priority />
               </div>
               
-              {/* Center Header */}
               <div className="flex-1 text-center space-y-0.5">
                 <div className="flex flex-col items-center mb-1">
                   <Image src="/logoindia.png" alt="Emblem of India" width={55} height={55} priority />
-                  <div className="text-[11px] font-bold text-slate-700 mt-1">फॉर्म संख्या / Form No. 5</div>
+                  <div className="text-[18px] font-bold text-[#2d4a8d] mt-1">फॉर्म संख्या / Form No. 5</div>
                 </div>
-                <div className="text-[13px] font-bold text-slate-700 uppercase">राष्ट्रीय राजधानी क्षेत्र, दिल्ली सरकार</div>
-                <div className="text-[14px] font-bold text-slate-800">Govt. of National Capital Territory of Delhi</div>
-                <div className="text-[14px] font-bold text-slate-700">दिल्ली नगर निगम</div>
+                <div className="text-[18px] font-bold text-[#2d4a8d] uppercase">राष्ट्रीय राजधानी क्षेत्र, दिल्ली सरकार</div>
+                <div className="text-[18px] font-bold text-[#2d4a8d]">Govt. of National Capital Territory of Delhi</div>
+                <div className="text-[18px] font-bold text-[#2d4a8d]">दिल्ली नगर निगम</div>
                 <div className="text-[18px] font-bold text-[#2d4a8d]">MUNICIPAL CORPORATION OF DELHI</div>
                 <div className="inline-block border-t-2 border-green-700 mt-1 pt-0.5">
                   <div className="text-[15px] font-bold text-green-700">जन्म प्रमाण पत्र / Birth Certificate</div>
                 </div>
               </div>
 
-              {/* Right Logo Section */}
               <div className="w-[130px] flex flex-col items-end">
                 <div className="flex flex-col items-center gap-1">
                   <Image src="/logo.png" alt="Official Logo" width={90} height={90} priority />
-                  <div className="text-[10px] font-bold text-slate-900 whitespace-nowrap">
+                  <div className="text-[11px] font-bold text-slate-900 whitespace-nowrap">
                     Reg No: {data.registrationNo}
                   </div>
                 </div>
               </div>
             </div>
 
-            {/* Legal Text */}
             <div className="pt-2 space-y-3">
               <div className="text-[12px] font-bold text-slate-800 leading-tight">
                 (Issued under section 17 of the Registration of Birth and Death Act, 1969 and 8/13 of Delhi Registration of Birth Rule,1999)
@@ -138,7 +130,6 @@ Verified URL- https://mcdonline.nic.in/rbdedmc/web/citizen/info?message==`;
               </div>
             </div>
 
-            {/* Main Content Grid */}
             <div className="py-6 space-y-1.5">
               <DataRow labelHindi="नाम" labelEnglish="Name" value={data.fullName} />
               <DataRow labelHindi="लिंग" labelEnglish="Gender" value={data.gender} />
@@ -161,10 +152,8 @@ Verified URL- https://mcdonline.nic.in/rbdedmc/web/citizen/info?message==`;
             </div>
           </div>
 
-          {/* Spacer to push footer down */}
           <div className="flex-grow" />
 
-          {/* Footer Section */}
           <div className="relative z-10 pt-10 flex flex-col items-center gap-4">
              <div className="bg-transparent p-0">
                 <Image 
