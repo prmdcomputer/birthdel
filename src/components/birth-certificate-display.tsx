@@ -52,7 +52,6 @@ export default function BirthCertificateDisplay() {
     );
   }
 
-  // Exact QR data format as requested by the user
   const qrData = `Name Of The Child - ${data.fullName.toUpperCase()}
 Registration Number - ${data.registrationNo}
 Registration Date - ${format(new Date(data.dateOfRegistration), "dd-MM-yyyy")}
@@ -64,9 +63,7 @@ Verified URL- https://mcdonline.nic.in/rbdedmc/web/citizen/info?message==`;
 
   const qrImageUrl = `https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=${encodeURIComponent(qrData)}`;
 
-  // Coordinates based on PSD 1190x1684 converted to percentages
-  // Example: Left 591 / 1190 = 49.66%, Top 905 / 1684 = 53.74%
-
+  // Based on PSD 1190x1684 converted to percentages
   return (
     <div className="min-h-screen bg-slate-200 flex items-center justify-center py-10 px-4">
       <div className="relative w-full max-w-[850px] aspect-[1/1.414] bg-white shadow-2xl overflow-hidden">
@@ -79,7 +76,7 @@ Verified URL- https://mcdonline.nic.in/rbdedmc/web/citizen/info?message==`;
           priority
         />
 
-        {/* Overlay Data Fields - Absolute Positioning based on PSD mapping */}
+        {/* Overlay Data Fields */}
         <div 
           className="absolute inset-0 z-10 text-slate-900 uppercase pointer-events-none" 
           style={{ 
@@ -87,12 +84,12 @@ Verified URL- https://mcdonline.nic.in/rbdedmc/web/citizen/info?message==`;
           }}
         >
           
-          {/* Registration Number (Top Right Area) - BOLD 1.2vw */}
+          {/* Registration Number (Top Right) - BOLD 1.2vw */}
           <div 
             className="absolute font-bold" 
             style={{ 
-              left: '74.3%', 
-              top: '23.1%',
+              left: '74.28%', 
+              top: '23.10%',
               fontSize: '1.2vw'
             }}
           >
@@ -103,8 +100,8 @@ Verified URL- https://mcdonline.nic.in/rbdedmc/web/citizen/info?message==`;
           <div 
             className="absolute font-normal"
             style={{ 
-              left: '49.6%', 
-              top: '35.3%',
+              left: '49.66%', 
+              top: '35.33%',
               fontSize: '1vw'
             }}
           >
@@ -115,8 +112,8 @@ Verified URL- https://mcdonline.nic.in/rbdedmc/web/citizen/info?message==`;
           <div 
             className="absolute font-normal"
             style={{ 
-              left: '49.6%', 
-              top: '38.3%',
+              left: '49.58%', 
+              top: '38.30%',
               fontSize: '1vw'
             }}
           >
@@ -127,8 +124,8 @@ Verified URL- https://mcdonline.nic.in/rbdedmc/web/citizen/info?message==`;
           <div 
             className="absolute font-normal"
             style={{ 
-              left: '49.6%', 
-              top: '40.7%',
+              left: '49.58%', 
+              top: '40.73%',
               fontSize: '1vw'
             }}
           >
@@ -139,8 +136,8 @@ Verified URL- https://mcdonline.nic.in/rbdedmc/web/citizen/info?message==`;
           <div 
             className="absolute font-normal"
             style={{ 
-              left: '49.7%', 
-              top: '43.3%',
+              left: '49.66%', 
+              top: '43.35%',
               fontSize: '1vw'
             }}
           >
@@ -151,21 +148,21 @@ Verified URL- https://mcdonline.nic.in/rbdedmc/web/citizen/info?message==`;
           <div 
             className="absolute font-normal"
             style={{ 
-              left: '49.7%', 
-              top: '47.1%',
+              left: '49.66%', 
+              top: '47.09%',
               fontSize: '1vw'
             }}
           >
             {format(new Date(data.dateOfRegistration), "dd-MM-yyyy")}
           </div>
 
-          {/* Registration Number (Middle) - BOLD 1.2vw */}
+          {/* Registration Number (Middle) - BOLD 1vw */}
           <div 
             className="absolute font-bold"
             style={{ 
-              left: '49.6%', 
-              top: '51.1%',
-              fontSize: '1.2vw'
+              left: '49.58%', 
+              top: '51.07%',
+              fontSize: '1vw'
             }}
           >
             {data.registrationNo}
@@ -175,8 +172,8 @@ Verified URL- https://mcdonline.nic.in/rbdedmc/web/citizen/info?message==`;
           <div 
             className="absolute font-normal"
             style={{ 
-              left: '49.7%', 
-              top: '53.7%',
+              left: '49.66%', 
+              top: '53.74%',
               fontSize: '1vw'
             }}
           >
@@ -187,8 +184,8 @@ Verified URL- https://mcdonline.nic.in/rbdedmc/web/citizen/info?message==`;
           <div 
             className="absolute font-normal"
             style={{ 
-              left: '49.6%', 
-              top: '56.4%',
+              left: '49.58%', 
+              top: '56.41%',
               fontSize: '1vw'
             }}
           >
@@ -199,8 +196,8 @@ Verified URL- https://mcdonline.nic.in/rbdedmc/web/citizen/info?message==`;
           <div 
             className="absolute font-normal leading-tight normal-case"
             style={{ 
-              left: '49.6%', 
-              top: '59.1%', 
+              left: '49.58%', 
+              top: '59.08%', 
               right: '5%',
               fontSize: '1vw'
             }}
@@ -212,8 +209,8 @@ Verified URL- https://mcdonline.nic.in/rbdedmc/web/citizen/info?message==`;
           <div 
             className="absolute font-normal leading-tight normal-case"
             style={{ 
-              left: '49.6%', 
-              top: '64.5%', 
+              left: '49.58%', 
+              top: '64.49%', 
               right: '5%',
               fontSize: '1vw'
             }}
@@ -225,16 +222,16 @@ Verified URL- https://mcdonline.nic.in/rbdedmc/web/citizen/info?message==`;
           <div 
             className="absolute font-normal"
             style={{ 
-              left: '49.7%', 
-              top: '68.5%',
+              left: '49.66%', 
+              top: '68.53%',
               fontSize: '1vw'
             }}
           >
             {format(new Date(data.dateOfIssue), "dd-MM-yyyy HH:mm:ss")}
           </div>
 
-          {/* QR Code Container - Precise PSD placement */}
-          <div className="absolute" style={{ left: '43.4%', top: '75.5%', width: '14.4%', height: '9.4%' }}>
+          {/* QR Code Container */}
+          <div className="absolute" style={{ left: '43.44%', top: '75.47%', width: '14.37%', height: '9.38%' }}>
              <Image 
               src={qrImageUrl} 
               alt="Verification QR Code" 
