@@ -189,7 +189,7 @@ Verified URL- https://mcdonline.nic.in/rbdedmc/web/citizen/info?message==`;
 
           {/* Registration Number (Middle) - BOLD 1vw */}
           <div 
-            className="absolute font-bold"
+            className="absolute"
             style={{ 
               left: '49.58%', 
               top: '50.58%',
