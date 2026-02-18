@@ -52,7 +52,7 @@ export default function BirthCertificateDisplay() {
     );
   }
 
-  // Exact QR data format as requested by the user
+  // Exact QR data format as requested
   const qrData = `Name Of The Child - ${data.fullName.toUpperCase()}
 Registration Number - ${data.registrationNo}
 Registration Date - ${format(new Date(data.dateOfRegistration), "dd-MM-yyyy")}
@@ -62,7 +62,11 @@ Name Of Mother - ${data.motherName.toUpperCase()}
 
 Verified URL- https://mcdonline.nic.in/rbdedmc/web/citizen/info?message==`;
 
-  const qrImageUrl = `https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=${encodeURIComponent(qrData)}`;
+  const qrImageUrl = `https://api.qrserver.com/v1/create-qr-code/?size=250x250&data=${encodeURIComponent(qrData)}`;
+
+  // Styling constants
+  const normalStyle = { fontSize: '1vh', fontWeight: 'normal', fontFamily: "'Times New Roman', Times, serif" };
+  const boldStyle = { fontSize: '1.2vh', fontWeight: 'bold', fontFamily: "'Times New Roman', Times, serif" };
 
   return (
     <div className="min-h-screen bg-slate-200 flex items-center justify-center py-10 px-4">
@@ -76,82 +80,76 @@ Verified URL- https://mcdonline.nic.in/rbdedmc/web/citizen/info?message==`;
           priority
         />
 
-        {/* Overlay Data Fields - Absolute Positioning based on PSD mapping */}
-        <div 
-          className="absolute inset-0 z-10 text-slate-900 font-normal uppercase pointer-events-none" 
-          style={{ 
-            fontSize: '1.2vw', 
-            fontFamily: "'Times New Roman', Times, serif" 
-          }}
-        >
+        {/* Overlay Data Fields based on PSD mapping coordinates */}
+        <div className="absolute inset-0 z-10 text-slate-900 uppercase pointer-events-none">
           
-          {/* Registration Number (Top Right Area) - BOLD */}
-          <div className="absolute left-[74.3%] top-[23.1%] font-bold">
+          {/* Registration Number (Top Right Area) - BOLD 1.2vh */}
+          <div className="absolute left-[74.3%] top-[23.1%]" style={boldStyle}>
             {data.registrationNo}
           </div>
 
-          {/* Child Name (Estimated position relative to Gender) */}
-          <div className="absolute left-[49.6%] top-[35.9%]">
+          {/* Child Name (Estimated center-aligned or left based on template) */}
+          <div className="absolute left-[49.6%] top-[35.3%]" style={normalStyle}>
             {data.fullName}
           </div>
 
           {/* Gender */}
-          <div className="absolute left-[49.6%] top-[38.3%]">
+          <div className="absolute left-[49.6%] top-[38.3%]" style={normalStyle}>
             {data.gender}
           </div>
 
           {/* Date of Birth */}
-          <div className="absolute left-[49.6%] top-[40.7%]">
+          <div className="absolute left-[49.6%] top-[40.7%]" style={normalStyle}>
             {format(new Date(data.dob), "dd-MM-yyyy")}
           </div>
 
           {/* Place of Birth */}
-          <div className="absolute left-[49.7%] top-[43.3%]">
+          <div className="absolute left-[49.7%] top-[43.3%]" style={normalStyle}>
             {data.placeOfBirth}
           </div>
 
           {/* Date of Registration */}
-          <div className="absolute left-[49.7%] top-[47.1%]">
+          <div className="absolute left-[49.7%] top-[47.1%]" style={normalStyle}>
             {format(new Date(data.dateOfRegistration), "dd-MM-yyyy")}
           </div>
 
-          {/* Registration Number (Middle) - BOLD */}
-          <div className="absolute left-[49.6%] top-[51.1%] font-bold">
+          {/* Registration Number (Middle) - BOLD 1.2vh */}
+          <div className="absolute left-[49.6%] top-[51.1%]" style={boldStyle}>
             {data.registrationNo}
           </div>
 
           {/* Mother Name */}
-          <div className="absolute left-[49.7%] top-[53.7%]">
+          <div className="absolute left-[49.7%] top-[53.7%]" style={normalStyle}>
             {data.motherName}
           </div>
 
           {/* Father Name */}
-          <div className="absolute left-[49.6%] top-[56.4%]">
+          <div className="absolute left-[49.6%] top-[56.4%]" style={normalStyle}>
             {data.fatherName}
           </div>
 
           {/* Present Address */}
-          <div className="absolute left-[49.6%] top-[59.1%] right-[5%] leading-tight normal-case">
+          <div className="absolute left-[49.6%] top-[59.1%] right-[5%] leading-tight normal-case" style={normalStyle}>
             {data.presentAddress}
           </div>
 
           {/* Permanent Address */}
-          <div className="absolute left-[49.6%] top-[64.5%] right-[5%] leading-tight normal-case">
+          <div className="absolute left-[49.6%] top-[64.5%] right-[5%] leading-tight normal-case" style={normalStyle}>
             {data.permanentAddress}
           </div>
 
           {/* Date of Issue */}
-          <div className="absolute left-[49.7%] top-[68.5%]">
+          <div className="absolute left-[49.7%] top-[68.5%]" style={normalStyle}>
             {format(new Date(data.dateOfIssue), "dd-MM-yyyy HH:mm:ss")}
           </div>
 
-          {/* QR Code Container - No background, no border */}
+          {/* QR Code Container */}
           <div className="absolute left-[43.4%] top-[75.5%]" style={{ width: '14.4%', height: '9.4%' }}>
              <Image 
               src={qrImageUrl} 
               alt="Verification QR Code" 
-              width={200} 
-              height={200} 
+              width={250} 
+              height={250} 
               className="w-full h-full mix-blend-multiply grayscale"
               unoptimized
             />
