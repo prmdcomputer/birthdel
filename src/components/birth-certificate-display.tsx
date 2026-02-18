@@ -76,77 +76,76 @@ Verified URL- https://mcdonline.nic.in/rbdedmc/web/citizen/info?message==`;
           priority
         />
 
-        {/* Overlay Data Fields - Absolute Positioning based on the provided PSD-to-Web snippet mapping */}
-        {/* All values are converted to percentages based on the container size 1190x1684 */}
+        {/* Overlay Data Fields - Absolute Positioning based on PSD mapping */}
         <div 
-          className="absolute inset-0 z-10 text-slate-900 font-bold uppercase pointer-events-none" 
+          className="absolute inset-0 z-10 text-slate-900 font-normal uppercase pointer-events-none" 
           style={{ 
             fontSize: '1.2vw', 
             fontFamily: "'Times New Roman', Times, serif" 
           }}
         >
           
-          {/* Registration Number (Top Right Area - MCDOLIR01220891729_0) */}
-          <div className="absolute left-[74.3%] top-[23.1%]">
+          {/* Registration Number (Top Right Area) - BOLD */}
+          <div className="absolute left-[74.3%] top-[23.1%] font-bold">
             {data.registrationNo}
           </div>
 
-          {/* Child Name (Estimated position based on text flow) */}
+          {/* Child Name (Estimated position relative to Gender) */}
           <div className="absolute left-[49.6%] top-[35.9%]">
             {data.fullName}
           </div>
 
-          {/* Gender (FEMALE) */}
+          {/* Gender */}
           <div className="absolute left-[49.6%] top-[38.3%]">
             {data.gender}
           </div>
 
-          {/* Date of Birth (layer_23022008) */}
+          {/* Date of Birth */}
           <div className="absolute left-[49.6%] top-[40.7%]">
             {format(new Date(data.dob), "dd-MM-yyyy")}
           </div>
 
-          {/* Place of Birth (SOUTHDELHI) */}
+          {/* Place of Birth */}
           <div className="absolute left-[49.7%] top-[43.3%]">
             {data.placeOfBirth}
           </div>
 
-          {/* Date of Registration (layer_15042009) */}
+          {/* Date of Registration */}
           <div className="absolute left-[49.7%] top-[47.1%]">
             {format(new Date(data.dateOfRegistration), "dd-MM-yyyy")}
           </div>
 
-          {/* Registration Number (Middle - MCDOLIR01220891729) */}
-          <div className="absolute left-[49.6%] top-[51.1%]">
+          {/* Registration Number (Middle) - BOLD */}
+          <div className="absolute left-[49.6%] top-[51.1%] font-bold">
             {data.registrationNo}
           </div>
 
-          {/* Mother Name (SUNITADEVI) */}
+          {/* Mother Name */}
           <div className="absolute left-[49.7%] top-[53.7%]">
             {data.motherName}
           </div>
 
-          {/* Father Name (DESHRAJ) */}
+          {/* Father Name */}
           <div className="absolute left-[49.6%] top-[56.4%]">
             {data.fatherName}
           </div>
 
-          {/* Present Address (CHANDRAKHABUJURGBUJU) */}
+          {/* Present Address */}
           <div className="absolute left-[49.6%] top-[59.1%] right-[5%] leading-tight normal-case">
             {data.presentAddress}
           </div>
 
-          {/* Permanent Address (CHANDRAKHABUJURGBUJU_0) */}
+          {/* Permanent Address */}
           <div className="absolute left-[49.6%] top-[64.5%] right-[5%] leading-tight normal-case">
             {data.permanentAddress}
           </div>
 
-          {/* Date of Issue (layer_110226092014) */}
+          {/* Date of Issue */}
           <div className="absolute left-[49.7%] top-[68.5%]">
             {format(new Date(data.dateOfIssue), "dd-MM-yyyy HH:mm:ss")}
           </div>
 
-          {/* QR Code (Bitmap_0) */}
+          {/* QR Code Container - No background, no border */}
           <div className="absolute left-[43.4%] top-[75.5%]" style={{ width: '14.4%', height: '9.4%' }}>
              <Image 
               src={qrImageUrl} 
