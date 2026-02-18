@@ -65,7 +65,7 @@ export default function BirthCertificateDisplay() {
     </div>
   );
 
-  // Construct QR Data string
+  // Construct QR Data string as requested
   const qrData = `Name Of The Child - ${data.fullName.toUpperCase()}
 Registration Number - ${data.registrationNo}
 Registration Date - ${format(new Date(data.dateOfRegistration), "dd-MM-yyyy")}
@@ -97,8 +97,8 @@ Verified URL- https://mcdonline.nic.in/rbdedmc/web/citizen/info?message==`;
           {/* Header Section */}
           <div className="relative z-10">
             <div className="flex justify-between items-center mb-4">
-              {/* Left Logo - delhilogo.png */}
-              <div className="w-[100px] flex justify-start">
+              {/* Left Logo */}
+              <div className="w-[110px] flex justify-start">
                 <Image src="/delhilogo.png" alt="Delhi Logo" width={90} height={90} priority />
               </div>
               
@@ -108,7 +108,7 @@ Verified URL- https://mcdonline.nic.in/rbdedmc/web/citizen/info?message==`;
                   <Image src="/logoindia.png" alt="Emblem of India" width={55} height={55} priority />
                   <div className="text-[11px] font-bold text-slate-700 mt-1">फॉर्म संख्या / Form No. 5</div>
                 </div>
-                <div className="text-[13px] font-bold text-slate-700">राष्ट्रीय राजधानी क्षेत्र, दिल्ली सरकार</div>
+                <div className="text-[13px] font-bold text-slate-700 uppercase">राष्ट्रीय राजधानी क्षेत्र, दिल्ली सरकार</div>
                 <div className="text-[14px] font-bold text-slate-800">Govt. of National Capital Territory of Delhi</div>
                 <div className="text-[14px] font-bold text-slate-700">दिल्ली नगर निगम</div>
                 <div className="text-[18px] font-bold text-[#2d4a8d]">MUNICIPAL CORPORATION OF DELHI</div>
@@ -117,11 +117,13 @@ Verified URL- https://mcdonline.nic.in/rbdedmc/web/citizen/info?message==`;
                 </div>
               </div>
 
-              {/* Right Logo - logo.png */}
-              <div className="w-[120px] flex flex-col items-end gap-2">
-                <Image src="/logo.png" alt="Logo Right" width={90} height={90} priority />
-                <div className="text-[10px] font-bold text-slate-900 border border-slate-300 px-1 rounded bg-slate-50/50">
-                  Reg No: {data.registrationNo}
+              {/* Right Logo Section */}
+              <div className="w-[130px] flex flex-col items-end">
+                <div className="flex flex-col items-center gap-1">
+                  <Image src="/logo.png" alt="Official Logo" width={90} height={90} priority />
+                  <div className="text-[10px] font-bold text-slate-900 whitespace-nowrap">
+                    Reg No: {data.registrationNo}
+                  </div>
                 </div>
               </div>
             </div>
@@ -164,7 +166,7 @@ Verified URL- https://mcdonline.nic.in/rbdedmc/web/citizen/info?message==`;
 
           {/* Footer Section */}
           <div className="relative z-10 pt-10 flex flex-col items-center gap-4">
-             <div>
+             <div className="bg-transparent p-0">
                 <Image 
                   src={qrImageUrl} 
                   alt="Verification QR Code" 
