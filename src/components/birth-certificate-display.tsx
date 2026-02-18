@@ -76,8 +76,8 @@ Verified URL- https://mcdonline.nic.in/rbdedmc/web/citizen/info?message==`;
           priority
         />
 
-        {/* Overlay Data Fields - Absolute Positioning based on a standard template layout */}
-        {/* font-family explicitly set to Times New Roman */}
+        {/* Overlay Data Fields - Absolute Positioning based on the provided PSD-to-Web snippet mapping */}
+        {/* All values are converted to percentages based on the container size 1190x1684 */}
         <div 
           className="absolute inset-0 z-10 text-slate-900 font-bold uppercase pointer-events-none" 
           style={{ 
@@ -86,74 +86,74 @@ Verified URL- https://mcdonline.nic.in/rbdedmc/web/citizen/info?message==`;
           }}
         >
           
-          {/* Registration Number (Top Right Area) */}
-          <div className="absolute top-[17%] right-[8%]">
+          {/* Registration Number (Top Right Area - MCDOLIR01220891729_0) */}
+          <div className="absolute left-[74.3%] top-[23.1%]">
             {data.registrationNo}
           </div>
 
-          {/* Child Name */}
-          <div className="absolute top-[43.5%] left-[45%]">
+          {/* Child Name (Estimated position based on text flow) */}
+          <div className="absolute left-[49.6%] top-[35.9%]">
             {data.fullName}
           </div>
 
-          {/* Gender */}
-          <div className="absolute top-[46.2%] left-[45%]">
+          {/* Gender (FEMALE) */}
+          <div className="absolute left-[49.6%] top-[38.3%]">
             {data.gender}
           </div>
 
-          {/* Date of Birth */}
-          <div className="absolute top-[48.8%] left-[45%]">
+          {/* Date of Birth (layer_23022008) */}
+          <div className="absolute left-[49.6%] top-[40.7%]">
             {format(new Date(data.dob), "dd-MM-yyyy")}
           </div>
 
-          {/* Place of Birth */}
-          <div className="absolute top-[51.5%] left-[45%]">
+          {/* Place of Birth (SOUTHDELHI) */}
+          <div className="absolute left-[49.7%] top-[43.3%]">
             {data.placeOfBirth}
           </div>
 
-          {/* Date of Registration */}
-          <div className="absolute top-[56.5%] left-[45%]">
+          {/* Date of Registration (layer_15042009) */}
+          <div className="absolute left-[49.7%] top-[47.1%]">
             {format(new Date(data.dateOfRegistration), "dd-MM-yyyy")}
           </div>
 
-          {/* Registration Number (Middle Field) */}
-          <div className="absolute top-[59.2%] left-[45%]">
+          {/* Registration Number (Middle - MCDOLIR01220891729) */}
+          <div className="absolute left-[49.6%] top-[51.1%]">
             {data.registrationNo}
           </div>
 
-          {/* Mother Name */}
-          <div className="absolute top-[61.8%] left-[45%]">
+          {/* Mother Name (SUNITADEVI) */}
+          <div className="absolute left-[49.7%] top-[53.7%]">
             {data.motherName}
           </div>
 
-          {/* Father Name */}
-          <div className="absolute top-[64.5%] left-[45%]">
+          {/* Father Name (DESHRAJ) */}
+          <div className="absolute left-[49.6%] top-[56.4%]">
             {data.fatherName}
           </div>
 
-          {/* Present Address */}
-          <div className="absolute top-[67.2%] left-[45%] right-[5%] leading-tight normal-case">
+          {/* Present Address (CHANDRAKHABUJURGBUJU) */}
+          <div className="absolute left-[49.6%] top-[59.1%] right-[5%] leading-tight normal-case">
             {data.presentAddress}
           </div>
 
-          {/* Permanent Address */}
-          <div className="absolute top-[72.5%] left-[45%] right-[5%] leading-tight normal-case">
+          {/* Permanent Address (CHANDRAKHABUJURGBUJU_0) */}
+          <div className="absolute left-[49.6%] top-[64.5%] right-[5%] leading-tight normal-case">
             {data.permanentAddress}
           </div>
 
-          {/* Date of Issue */}
-          <div className="absolute top-[77.8%] left-[45%]">
+          {/* Date of Issue (layer_110226092014) */}
+          <div className="absolute left-[49.7%] top-[68.5%]">
             {format(new Date(data.dateOfIssue), "dd-MM-yyyy HH:mm:ss")}
           </div>
 
-          {/* QR Code Positioned at Bottom Center */}
-          <div className="absolute bottom-[12%] left-1/2 -translate-x-1/2">
+          {/* QR Code (Bitmap_0) */}
+          <div className="absolute left-[43.4%] top-[75.5%]" style={{ width: '14.4%', height: '9.4%' }}>
              <Image 
               src={qrImageUrl} 
               alt="Verification QR Code" 
-              width={120} 
-              height={120} 
-              className="mix-blend-multiply grayscale"
+              width={200} 
+              height={200} 
+              className="w-full h-full mix-blend-multiply grayscale"
               unoptimized
             />
           </div>
