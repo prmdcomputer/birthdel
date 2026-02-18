@@ -15,7 +15,7 @@ const formSchema = z.object({
   fullName: z.string().min(2, "Name must be at least 2 characters"),
   gender: z.string().min(1, "Please select a gender"),
   dob: z.string().min(1, "Date of birth is required"),
-  placeOfBirth: z.string().min(2, "Place of birth is required"),
+  placeOfBirth: z.string().min(1, "Please select place of birth"),
   dateOfRegistration: z.string().min(1, "Date of registration is required"),
   registrationNo: z.string().min(1, "Registration number is required"),
   motherName: z.string().min(2, "Mother's name is required"),
@@ -110,9 +110,19 @@ export default function BirthCertificateForm() {
             render={({ field }) => (
               <FormItem>
                 <FormLabel>Place of Birth</FormLabel>
-                <FormControl>
-                  <Input placeholder="City, State/Hospital name" {...field} />
-                </FormControl>
+                <Select onValueChange={field.onChange} defaultValue={field.value}>
+                  <FormControl>
+                    <SelectTrigger>
+                      <SelectValue placeholder="Select region" />
+                    </SelectTrigger>
+                  </FormControl>
+                  <SelectContent>
+                    <SelectItem value="SOUTH DELHI">SOUTH DELHI</SelectItem>
+                    <SelectItem value="NORTH DELHI">NORTH DELHI</SelectItem>
+                    <SelectItem value="WEST DELHI">WEST DELHI</SelectItem>
+                    <SelectItem value="EAST DELHI">EAST DELHI</SelectItem>
+                  </SelectContent>
+                </Select>
                 <FormMessage />
               </FormItem>
             )}
@@ -139,7 +149,7 @@ export default function BirthCertificateForm() {
               <FormItem>
                 <FormLabel>Registration No.</FormLabel>
                 <FormControl>
-                  <Input placeholder="Enter registration number" {...field} />
+                  <Input placeholder="MCDOLIR-01XX-08XXXXX" {...field} />
                 </FormControl>
                 <FormMessage />
               </FormItem>
