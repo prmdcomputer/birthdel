@@ -164,7 +164,7 @@ Verified URL- https://mcdonline.nic.in/rbdedmc/web/citizen/info?message==`;
 
           {/* Footer Section */}
           <div className="relative z-10 pt-10 flex flex-col items-center gap-4">
-             <div className="p-1.5 border border-slate-300 bg-white shadow-sm">
+             <div>
                 <Image 
                   src={qrImageUrl} 
                   alt="Verification QR Code" 
