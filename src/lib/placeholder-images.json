@@ -17,6 +17,12 @@
       "description": "Official Logo",
       "imageUrl": "/logo.png",
       "imageHint": "official logo"
+    },
+    {
+      "id": "birth-template",
+      "description": "Birth Certificate Template",
+      "imageUrl": "/birth.jpg",
+      "imageHint": "birth certificate template"
     }
   ]
 }
