@@ -92,12 +92,12 @@ Verified URL- https://mcdonline.nic.in/rbdedmc/web/citizen/info?message==`;
           </div>
 
           <div className="relative z-10">
-            <div className="flex justify-between items-center mb-4">
-              <div className="w-[110px] flex justify-start">
+            <div className="flex items-start justify-between mb-4">
+              <div className="w-[110px]">
                 <Image src="/delhilogo.png" alt="Delhi Logo" width={90} height={90} priority />
               </div>
               
-              <div className="flex-1 text-center space-y-0.5">
+              <div className="flex-1 text-center space-y-0.5 pt-2">
                 <div className="flex flex-col items-center mb-1">
                   <Image src="/logoindia.png" alt="Emblem of India" width={55} height={55} priority />
                   <div className="text-[18px] font-bold text-[#2d4a8d] mt-1">फॉर्म संख्या / Form No. 5</div>
@@ -106,17 +106,16 @@ Verified URL- https://mcdonline.nic.in/rbdedmc/web/citizen/info?message==`;
                 <div className="text-[18px] font-bold text-[#2d4a8d]">Govt. of National Capital Territory of Delhi</div>
                 <div className="text-[18px] font-bold text-[#2d4a8d]">दिल्ली नगर निगम</div>
                 <div className="text-[18px] font-bold text-[#2d4a8d]">MUNICIPAL CORPORATION OF DELHI</div>
-                <div className="inline-block border-t-2 border-green-700 mt-1 pt-0.5">
+                
+                <div className="mt-2">
                   <div className="text-[15px] font-bold text-green-700">जन्म प्रमाण पत्र / Birth Certificate</div>
                 </div>
               </div>
 
-              <div className="w-[130px] flex flex-col items-end">
-                <div className="flex flex-col items-center gap-1">
-                  <Image src="/logo.png" alt="Official Logo" width={90} height={90} priority />
-                  <div className="text-[11px] font-bold text-slate-900 whitespace-nowrap">
-                    Reg No: {data.registrationNo}
-                  </div>
+              <div className="w-[130px] flex flex-col items-end gap-1">
+                <Image src="/logo.png" alt="Official Logo" width={90} height={90} priority />
+                <div className="text-[11px] font-bold text-slate-900 whitespace-nowrap">
+                  Reg No: {data.registrationNo}
                 </div>
               </div>
             </div>
