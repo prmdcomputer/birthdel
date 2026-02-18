@@ -1,3 +1,22 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "india-emblem",
+      "description": "Emblem of India",
+      "imageUrl": "/logoindia.png",
+      "imageHint": "india emblem"
+    },
+    {
+      "id": "delhi-logo",
+      "description": "Delhi Government Logo",
+      "imageUrl": "/delhilogo.png",
+      "imageHint": "delhi logo"
+    },
+    {
+      "id": "official-logo",
+      "description": "Official Logo",
+      "imageUrl": "/logo.png",
+      "imageHint": "official logo"
+    }
+  ]
 }
