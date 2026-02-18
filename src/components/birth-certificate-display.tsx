@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useEffect, useState } from "react";
@@ -87,7 +86,7 @@ export default function BirthCertificateDisplay() {
                 alt="Emblem of India" 
                 width={60} 
                 height={60} 
-                className="mb-2"
+                className="mb-1"
              />
              <div className="text-xs font-bold text-[#2d4a8d]">
                  फॉर्म संख्या / Form No. 5
@@ -95,18 +94,12 @@ export default function BirthCertificateDisplay() {
           </div>
 
           <div className="flex justify-between items-start">
-            <div className="flex flex-col gap-2">
+            <div className="flex flex-col">
                <Image 
                 src="/delhilogo.png" 
                 alt="Delhi Logo" 
-                width={50} 
-                height={50} 
-               />
-               <Image 
-                src="/logo.png" 
-                alt="Logo" 
-                width={50} 
-                height={50} 
+                width={60} 
+                height={60} 
                />
             </div>
             
@@ -118,7 +111,13 @@ export default function BirthCertificateDisplay() {
                <div className="text-md font-bold text-green-700 mt-1 border-t-2 border-green-700 pt-1">जन्म प्रमाण पत्र / Birth Certificate</div>
             </div>
 
-            <div className="flex flex-col items-end">
+            <div className="flex flex-col items-end gap-2">
+              <Image 
+                src="/logo.png" 
+                alt="Logo" 
+                width={50} 
+                height={50} 
+               />
               <div className="text-[10px] font-bold text-slate-900 border border-slate-300 p-1 bg-slate-50">
                 Reg No: {data.registrationNo}
               </div>
@@ -158,7 +157,6 @@ export default function BirthCertificateDisplay() {
           {/* Footer Section */}
           <div className="pt-8 flex flex-col items-center gap-4">
              <div className="p-2 border-2 border-slate-800 bg-white">
-                {/* QR Code Placeholder with Reg No Hint */}
                 <Image 
                   src={`https://picsum.photos/seed/${data.registrationNo}/150/150`} 
                   alt="QR Code" 
